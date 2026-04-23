@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHERIS - High Tech Hub</title>
+    <style>
+        /* Визначаємо кольори для обох тем */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --border-color: #EBDC94;
+            --accent-color: #EBDC94;
+            --card-bg: #EBDC94;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --border-color: #51DAFC; /* Яскравий контур для темної теми */
+            --accent-color: #51DAFC;
+            --card-bg: #1e1e1e;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Стиль кнопки перемикання */
+        .theme-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 10px var(--border-color);
+        }
+
+        .theme-btn:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+		<!-- .brand-photo {
+            width: 100%;        /* Фото розтягується на всю ширину контейнера */
+            max-width: 200px;   /* Але не більше ніж 600 пікселів */
+			position: relative; /* Дозволяє елементу рухатися відносно своєї позиції */
+            margin-left: -1150px; /* Зміщує вліво на 20 пікселів */
+        } -->
+		/* Стилі для модального вікна */
+    .modal {
+        display: none; 
+        position: fixed; 
+        z-index: 1000; 
+        left: 0; top: 0;
+        width: 100%; height: 100%;
+        background-color: rgba(0,0,0,0.7);
+        backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+        position: relative;
+        margin: 10% auto;
+        max-width: 400px;
+        text-align: center;
+        animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+        from { transform: translateY(-50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .close {
+        position: absolute;
+        right: 20px; top: 10px;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--text-color);
+    }
+
+    /* Виправлення позиціонування логотипу, щоб не заважав */
+    .brand-photo {
+        width: 100%;
+        max-width: 800px;
+        margin: 20px auto; /* Центруємо лого замість від'ємного margin */
+    }
+    
+    .brand-photo img { width: 100%; }
+	
+	/* МОДАЛЬНЕ ВІКНО НА ВЕСЬ ЕКРАН */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 9999; /* Поверх усього */
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: var(--bg-color); /* Повністю закриваємо сайт */
+            backdrop-filter: blur(20px);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            max-width: 450px;
+            padding: 40px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .reg-input {
+            width: 100%; padding: 12px; margin: 10px 0;
+            border-radius: 8px; border: 1px solid var(--border-color);
+            background: var(--bg-color); color: var(--text-color);
+        }
+
+        /* СПИСОК АКАУНТІВ */
+        #accounts-list {
+            margin-top: 20px;
+            text-align: left;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .account-item {
+            font-size: 0.9em;
+            padding: 5px;
+            border-bottom: 1px idotted var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><strong>AETHERIS</strong></div>
+		<button class="theme-btn" id="reg-btn">Реєстрація</button>
+        <a href="monitor.html" class="theme-btn">Монітор</a>
+		<a href="keyboard.html" class="theme-btn">Клавіатура</a>
+		<a href="solver.html" class="theme-btn">Q-Solver Pro</a>
+		<a href="socket.html" class="theme-btn">Core-Socket</a>
+		<button class="theme-btn" id="theme-toggle">Змінити тему</button>
+    </header>
+	
+	<div id="modal-reg" class="modal">
+        <div class="modal-content card">
+            <span class="close">&times;</span>
+            <h2>Реєстрація AETHERIS</h2>
+            <form id="registration-form">
+                <input type="text" placeholder="Ім'я" required class="reg-input">
+                <input type="email" id="user-email" placeholder="Електронна пошта (name@mail.com)" required class="reg-input">
+                <input type="password" placeholder="Пароль" minlength="6" required class="reg-input">
+                <button type="submit" class="theme-btn" style="width: 100%; margin-top: 10px;">Створити акаунт</button>
+            </form>
+			<div id="accounts-list">
+                <strong>Зареєстровані акаунти:</strong>
+                <div id="list-items"></div>
+            </div>
+            <p id="reg-message" style="display:none; color: var(--accent-color); margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Вітаємо на сайті AETHERIS!</h1>
+        <p>Це приклад сторінки, де можна миттєво змінювати оформлення.</p>
+        
+        <div class="card">
+            <h2>Інформаційний блок</h2>
+            <p>Зверніть увагу на контури цього блоку. В темній темі вони стають яскравішими, що створює цікавий візуальний ефект.</p>
+        </div>
+    </div>
+	
+	<div class="brand-photo">
+		<img src="logo.png" alt="Опис фото">
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Перевірка, чи була обрана тема раніше
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.setAttribute('data-theme', savedTheme);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+		// Логіка модального вікна
+    const modal = document.getElementById("modal-reg");
+    const btn = document.getElementById("reg-btn");
+    const span = document.getElementsByClassName("close")[0];
+    const form = document.getElementById("registration-form");
+    const msg = document.getElementById("reg-message");
+
+    // Відкрити
+    btn.onclick = () => modal.style.display = "block";
+
+    // Закрити (хрестик)
+    span.onclick = () => modal.style.display = "none";
+
+    // Закрити (клік поза вікном)
+    window.onclick = (event) => {
+        if (event.target == modal) modal.style.display = "none";
+    }
+
+    // Обробка форми
+    form.onsubmit = (e) => {
+        e.preventDefault();
+        const email = document.getElementById("user-email").value;
+        
+        // Імітація перевірки
+        msg.style.display = "block";
+        msg.innerText = `Підтвердження надіслано на ${email}! Перевірте пошту.`;
+        
+        setTimeout(() => {
+            modal.style.display = "none";
+            form.reset();
+            msg.style.display = "none";
+        }, 3000);
+    }
+    </script>
+</body>
+</html>

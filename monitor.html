@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Glass - AETHERIS</title>
+    <style>
+        body { 
+            background-color: #0a0a0a; 
+            color: white; 
+            font-family: sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 50px; 
+        }
+
+        .product-img { 
+            width: 80%; 
+            max-width: 800px; 
+            border: 2px solid #ff00ff; 
+            box-shadow: 0 0 20px #ff00ff; 
+            border-radius: 15px; 
+            margin-bottom: 30px;
+            
+            /* ПЛАВНІСТЬ: встановлюємо час анімації 0.4 секунди */
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        /* ЕФЕКТ ПРИ НАВЕДЕННІ */
+        .product-img:hover {
+            /* Збільшення на 5% (1.05) */
+            transform: scale(1.05);
+            /* Підсилюємо сяйво при наведенні */
+            box-shadow: 0 0 40px #ff00ff;
+        }
+
+        h1 { color: #ff00ff; text-transform: uppercase; letter-spacing: 2px; }
+        p { max-width: 600px; line-height: 1.6; text-align: center; font-size: 1.1em; }
+        .back-btn { 
+            margin-top: 20px; 
+            color: #00ffff; 
+            text-decoration: none; 
+            border: 1px solid #00ffff; 
+            padding: 10px 20px; 
+            border-radius: 5px; 
+            transition: 0.3s;
+        }
+        
+        .back-btn:hover {
+            background-color: #00ffff;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <img src="monitor.png" alt="Aether Glass" class="product-img">
+    <h1>Aether Glass</h1>
+    <p>Надтонкий безрамковий смарт-монітор. Головна особливість — інтерактивна скляна підставка, яка слугує тачпадом для керування віджетами та системою. Адаптивне підсвічування Ambient Glow зменшує навантаження на очі та створює ефект повного занурення.</p>
+    <a href="index.html" class="back-btn">← На головну</a>
+</body>
+</html>
